@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love - Jairus</title>
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #fff0f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fffaf0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Profile Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-header img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ff4d6d;
+    margin-bottom: 15px;
+    transition: transform 0.5s ease;
+}
+
+.profile-header img:hover {
+    transform: scale(1.1);
+}
+
+.profile-header h1 {
+    font-size: 2.8rem;
+    color: #ff4d6d;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.profile-header p {
+    font-size: 1.2rem;
+    color: #a64d79;
+}
+
+/* Bio Section */
+section.bio {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+section.bio p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* Months Section */
+section.interests {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+section.interests ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+section.interests li {
+    background: #ffccd9;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+section.interests li:hover {
+    background: #ff99b3;
+    transform: scale(1.1);
+}
+
+/* Month content paragraphs and image */
+.month-content {
+    margin-top: 20px;
+    background: #fff0f5;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(255,77,109,0.2);
+    display: none; /* hidden initially */
+}
+
+/* Make image fully visible with correct aspect ratio */
+.month-content img {
+    width: 100%;       /* fit container width */
+    height: auto;      /* maintain original aspect ratio */
+    max-height: 600px; /* optional: limit max height */
+    object-fit: contain; /* ensures full image fits inside container */
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Love Letter Section */
+section.love-letter {
+    background: #fff0f5;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255,0,80,0.2);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+section.love-letter::before {
+    content: "💌";
+    font-size: 2rem;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+}
+
+section.love-letter p {
+    text-align: justify;
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Gallery */
+.gallery {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.gallery img {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ff99b3;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(255,77,109,0.5);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #a64d79;
+    margin-top: 20px;
+}
+
+/* Hide audio controls */
+audio {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <img src="https://via.placeholder.com/160" alt="Boyfriend Photo">
+        <h1>Jairus</h1>
+        <p>My amazing boyfriend ❤️</p>
+    </div>
+
+    <!-- Bio Section -->
+    <section class="bio">
+        <p>
+            Though we’ve only known each other a short while, my heart knows you’re special. I can’t wait for all the memories we’ll make together.
+        </p>
+    </section>
+
+    <!-- Months Section -->
+    <section class="interests">
+        <ul>
+            <li data-month="January">January</li>
+            <li data-month="February">February</li>
+            <li data-month="March">March</li>
+            <li data-month="April">April</li>
+            <li data-month="May">May</li>
+            <li data-month="June">June</li>
+            <li data-month="July">July</li>
+            <li data-month="August">August</li>
+            <li data-month="September">September</li>
+            <li data-month="October">October</li>
+            <li data-month="November">November</li>
+            <li data-month="December">December</li>
+        </ul>
+        <div class="month-content" id="month-content"></div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <img src="Messenger_creation_9F8F3B08-0826-4045-8975-FD06DE197FA3.jpeg" alt="Memory 1">
+        <img src="Messenger_creation_AA07CAD2-AE5D-4221-A7C9-C1CBD1FBBC6F.jpeg" alt="Memory 2">
+        <img src="Messenger_creation_8B6E6002-46B8-4558-8684-EF5012880B7A.jpeg" alt="Memory 3">
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="love-letter">
+        <p>
+            My dearest Jairus,  
+            <br><br>
+            Every moment with you feels so full, like we’ve shared a lifetime of memories. You make my days brighter and my heart lighter in ways I never imagined. I pray that God guides us in every step we take together and fulfills the dreams of our hearts. With you, I feel safe, loved, and truly understood. I hope we continue this journey side by side, growing, dreaming, and loving together.
+            <br><br>
+            Forever yours,  
+            <br> grace
+        </p>
+    </section>
+
+    <footer>
+        Made with ❤️ just for Jairus
+    </footer>
+</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="Tahanan (c) El Manu [Official Audio] - El Manu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Month content: text + image
+const monthData = {
+    January: {
+        text: "January is special because it’s the start of new adventures together.",
+        img: "c:\Users\allan\OneDrive\Desktop\newspaper yarn\index.html.jpg"
+    },
+    February: {
+        text: "February is when our hearts grew closer and shared special moments.",
+        img: "https://via.placeholder.com/800x500?text=February+Memory"
+    },
+    March: {
+        text: "March brought laughter, fun, and unforgettable memories.",
+        img: "https://via.placeholder.com/800x500?text=March+Memory"
+    },
+    April: {
+        text: "April showers brought us cozy days and warm hugs.",
+        img: "https://via.placeholder.com/800x500?text=April+Memory"
+    },
+    May: {
+        text: "May was full of love and endless smiles.",
+        img: "https://via.placeholder.com/800x500?text=May+Memory"
+    },
+    June: {
+        text: "June gave us summer adventures and sunny days together.",
+        img: "https://via.placeholder.com/800x500?text=June+Memory"
+    },
+    July: {
+        text: "July was colorful and vibrant, just like our journey.",
+        img: "https://via.placeholder.com/800x500?text=July+Memory"
+    },
+    August: {
+        text: "August taught us patience, love, and joy.",
+        img: "https://via.placeholder.com/800x500?text=August+Memory"
+    },
+    September: {
+        text: "September was cozy, with many little moments we cherish.",
+        img: "https://via.placeholder.com/800x500?text=September+Memory"
+    },
+    October: {
+        text: "October brought cool breezes and warm cuddles.",
+        img: "https://via.placeholder.com/800x500?text=October+Memory"
+    },
+    November: {
+        text: "November is a reminder of gratitude and love we share.",
+        img: "https://via.placeholder.com/800x500?text=November+Memory"
+    },
+    December: {
+        text: "December wraps up the year with sweet memories and dreams for the next.",
+        img: "https://via.placeholder.com/800x500?text=December+Memory"
+    }
+};
+
+// Select elements
+const monthItems = document.querySelectorAll('.interests li');
+const monthContent = document.getElementById('month-content');
+
+// Click event for months
+monthItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const month = item.getAttribute('data-month');
+        const data = monthData[month];
+        monthContent.style.display = 'block';
+        monthContent.innerHTML = `<img src="${data.img}" alt="${month} Memory"><p>${data.text}</p>`;
+    });
+});
+</script>
+
+</body>
+</html>
